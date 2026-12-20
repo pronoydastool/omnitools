@@ -1,7 +1,7 @@
 export const translations = {
   en: {
     translation: {
-      "app_name": "OmniTools",
+      "app_name": "Toolixa",
       "search_placeholder": "Search tools, converters...",
       "categories": "Categories",
       "unit_converters": "Unit Converters",
@@ -22,7 +22,7 @@ export const translations = {
       "language": "Language",
       "home": "Home",
       "back": "Back",
-      "about": "About OmniTools",
+      "about": "About Toolixa",
       "version": "Version",
       "description": "Everything you need, in one place",
       "measurement_orientation": "Measurement & Orientation",
@@ -38,7 +38,7 @@ export const translations = {
   },
   es: {
     translation: {
-      "app_name": "OmniTools",
+      "app_name": "Toolixa",
       "search_placeholder": "Buscar herramientas, conversores...",
       "categories": "Categorías",
       "unit_converters": "Conversores de Unidades",
@@ -59,7 +59,7 @@ export const translations = {
       "language": "Idioma",
       "home": "Inicio",
       "back": "Atrás",
-      "about": "Acerca de OmniTools",
+      "about": "Acerca de Toolixa",
       "version": "Versión",
       "description": "Todo lo que necesitas, en un solo lugar",
       "measurement_orientation": "Medición y Orientación",
@@ -75,7 +75,7 @@ export const translations = {
   },
   fr: {
     translation: {
-      "app_name": "OmniTools",
+      "app_name": "Toolixa",
       "search_placeholder": "Rechercher des outils, convertisseurs...",
       "categories": "Catégories",
       "unit_converters": "Convertisseurs d'Unités",
@@ -96,7 +96,7 @@ export const translations = {
       "language": "Langue",
       "home": "Accueil",
       "back": "Retour",
-      "about": "À propos d'OmniTools",
+      "about": "À propos de Toolixa",
       "version": "Version",
       "description": "Tout ce dont vous avez besoin, au même endroit",
       "measurement_orientation": "Mesure & Orientation",
@@ -112,7 +112,7 @@ export const translations = {
   },
   de: {
     translation: {
-      "app_name": "OmniTools",
+      "app_name": "Toolixa",
       "search_placeholder": "Werkzeuge, Konverter suchen...",
       "categories": "Kategorien",
       "unit_converters": "Einheitenumrechner",
@@ -133,7 +133,7 @@ export const translations = {
       "language": "Sprache",
       "home": "Startseite",
       "back": "Zurück",
-      "about": "Über OmniTools",
+      "about": "Über Toolixa",
       "version": "Version",
       "description": "Alles, was Sie brauchen, an einem Ort",
       "measurement_orientation": "Messung & Orientierung",
@@ -149,7 +149,7 @@ export const translations = {
   },
   hi: {
     translation: {
-      "app_name": "OmniTools",
+      "app_name": "Toolixa",
       "search_placeholder": "टूल, कनवर्टर खोजें...",
       "categories": "श्रेणियाँ",
       "unit_converters": "इकाई कनवर्टर",
@@ -170,7 +170,7 @@ export const translations = {
       "language": "भाषा",
       "home": "होम",
       "back": "पीछे",
-      "about": "OmniTools के बारे में",
+      "about": "Toolixa के बारे में",
       "version": "संस्करण",
       "description": "सब कुछ जो आपको चाहिए, एक ही जगह पर",
       "measurement_orientation": "माप और अभिविन्यास",
@@ -186,7 +186,7 @@ export const translations = {
   },
   bn: {
     translation: {
-      "app_name": "OmniTools",
+      "app_name": "Toolixa",
       "search_placeholder": "টুলস, কনভার্টার খুঁজুন...",
       "categories": "বিভাগ",
       "unit_converters": "ইউনিট কনভার্টার",
@@ -207,7 +207,7 @@ export const translations = {
       "language": "ভাষা",
       "home": "হোম",
       "back": "পিছনে",
-      "about": "OmniTools সম্পর্কে",
+      "about": "Toolixa সম্পর্কে",
       "version": "ভার্সন",
       "description": "আপনার যা কিছু প্রয়োজন, সব এক জায়গায়",
       "measurement_orientation": "পরিমাপ এবং ওরিয়েন্টেশন",

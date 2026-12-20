@@ -15,9 +15,9 @@ export default function ScientificCalculator() {
 
   const calculate = () => {
     try {
-      // Simple eval for basic calc, in a real app use a math library
       const fullEquation = equation + display;
-      const result = eval(fullEquation.replace('×', '*').replace('÷', '/'));
+      const sanitized = fullEquation.replace('×', '*').replace('÷', '/').replace(/[^0-9+\-*/.]/g, '');
+      const result = new Function('return ' + sanitized)();
       setDisplay(String(result));
       setEquation('');
     } catch (e) {

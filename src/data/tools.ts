@@ -50,5 +50,78 @@ export const tools: ToolCategory[] = [
   // 8. Notes & Productivity
   { id: 'notes', name: 'Notes', icon: 'FileText', component: 'Notes', group: 'Notes & Productivity' },
   { id: 'password-gen', name: 'Password Generator', icon: 'Key', component: 'PasswordGenerator', group: 'Notes & Productivity' },
-  { id: 'stopwatch-prod', name: 'Stopwatch', icon: 'Timer', component: 'Stopwatch', group: 'Notes & Productivity' },
+
+  // 9. Mathematics
+  { id: 'pythagorean', name: 'Pythagorean Calculator', icon: 'Triangle', component: 'MathWrapper', group: 'Mathematics' },
+  { id: 'triangle-calc', name: 'Triangle Calculator', icon: 'Triangle', component: 'MathWrapper', group: 'Mathematics' },
+  { id: 'circle-calc', name: 'Circle Calculator', icon: 'Circle', component: 'MathWrapper', group: 'Mathematics' },
+  { id: 'rectangle-calc', name: 'Rectangle Calculator', icon: 'Square', component: 'MathWrapper', group: 'Mathematics' },
+  { id: 'square-calc', name: 'Square Calculator', icon: 'Square', component: 'MathWrapper', group: 'Mathematics' },
+  { id: 'cube-calc', name: 'Cube Calculator', icon: 'Box', component: 'MathWrapper', group: 'Mathematics' },
+  { id: 'sphere-calc', name: 'Sphere Calculator', icon: 'Globe', component: 'MathWrapper', group: 'Mathematics' },
+  { id: 'cylinder-calc', name: 'Cylinder Calculator', icon: 'Database', component: 'MathWrapper', group: 'Mathematics' },
+  { id: 'cone-calc', name: 'Cone Calculator', icon: 'Triangle', component: 'MathWrapper', group: 'Mathematics' },
+  { id: 'surface-area', name: 'Surface Area Calculator', icon: 'Layers', component: 'MathWrapper', group: 'Mathematics' },
+  { id: 'volume', name: 'Volume Calculator', icon: 'Box', component: 'MathWrapper', group: 'Mathematics' },
+  { id: 'hcf', name: 'HCF Calculator', icon: 'Calculator', component: 'NumberWrapper', group: 'Mathematics' },
+  { id: 'prime-checker', name: 'Prime Number Checker', icon: 'ShieldAlert', component: 'NumberWrapper', group: 'Mathematics' },
+  { id: 'factorization', name: 'Factorization Tool', icon: 'Split', component: 'NumberWrapper', group: 'Mathematics' },
+  { id: 'quadratic', name: 'Quadratic Equation', icon: 'FunctionSquare', component: 'NumberWrapper', group: 'Mathematics' },
+  { id: 'equation-solver', name: 'Equation Solver', icon: 'Sigma', component: 'NumberWrapper', group: 'Mathematics' },
+
+  // 10. Number & Data
+  { id: 'number-to-words', name: 'Number to Words', icon: 'Type', component: 'NumberWrapper', group: 'Number & Data' },
+  { id: 'words-to-number', name: 'Words to Number', icon: 'Hash', component: 'NumberWrapper', group: 'Number & Data' },
+  { id: 'roman-numeral', name: 'Roman Numeral', icon: 'BookOpen', component: 'NumberWrapper', group: 'Number & Data' },
+  { id: 'binary-converter', name: 'Binary Converter', icon: 'Binary', component: 'NumberWrapper', group: 'Number & Data' },
+  { id: 'decimal-converter', name: 'Decimal Converter', icon: 'Percent', component: 'NumberWrapper', group: 'Number & Data' },
+  { id: 'octal-converter', name: 'Octal Converter', icon: 'Cpu', component: 'NumberWrapper', group: 'Number & Data' },
+  { id: 'hex-converter', name: 'Hexadecimal Converter', icon: 'Code', component: 'NumberWrapper', group: 'Number & Data' },
+  { id: 'base-converter', name: 'Base Converter', icon: 'RefreshCw', component: 'NumberWrapper', group: 'Number & Data' },
+  { id: 'fraction-calc', name: 'Fraction Calculator', icon: 'Divide', component: 'NumberWrapper', group: 'Number & Data' },
+  { id: 'mixed-fraction', name: 'Mixed Fraction Calculator', icon: 'Divide', component: 'NumberWrapper', group: 'Number & Data' },
+  { id: 'fraction-to-decimal', name: 'Fraction to Decimal', icon: 'ArrowRightLeft', component: 'NumberWrapper', group: 'Number & Data' },
+  { id: 'decimal-to-fraction', name: 'Decimal to Fraction', icon: 'ArrowLeftRight', component: 'NumberWrapper', group: 'Number & Data' },
+  { id: 'scientific-notation', name: 'Scientific Notation', icon: 'Atom', component: 'NumberWrapper', group: 'Number & Data' },
+  { id: 'number-formatter', name: 'Number Formatter', icon: 'Sliders', component: 'NumberWrapper', group: 'Number & Data' },
+  { id: 'random-number', name: 'Random Number Generator', icon: 'Dice5', component: 'NumberWrapper', group: 'Number & Data' },
+  { id: 'random-choice', name: 'Random Choice Picker', icon: 'ListOrdered', component: 'NumberWrapper', group: 'Number & Data' },
+
+  // 11. QR & Barcode
+  { id: 'text-to-qr', name: 'Text to QR', icon: 'QrCode', component: 'QRWrapper', group: 'QR & Barcode' },
+  { id: 'url-to-qr', name: 'URL to QR', icon: 'QrCode', component: 'QRWrapper', group: 'QR & Barcode' },
+  { id: 'wifi-to-qr', name: 'Wi-Fi to QR', icon: 'QrCode', component: 'QRWrapper', group: 'QR & Barcode' },
+  { id: 'contact-to-qr', name: 'Contact to QR', icon: 'QrCode', component: 'QRWrapper', group: 'QR & Barcode' },
+  { id: 'email-to-qr', name: 'Email to QR', icon: 'QrCode', component: 'QRWrapper', group: 'QR & Barcode' },
+  { id: 'phone-to-qr', name: 'Phone to QR', icon: 'QrCode', component: 'QRWrapper', group: 'QR & Barcode' },
+  { id: 'sms-to-qr', name: 'SMS to QR', icon: 'QrCode', component: 'QRWrapper', group: 'QR & Barcode' },
+  { id: 'barcode-generator', name: 'Barcode Generator', icon: 'Barcode', component: 'QRWrapper', group: 'QR & Barcode' },
+  { id: 'qr-scanner', name: 'QR Scanner', icon: 'Scan', component: 'QRWrapper', group: 'QR & Barcode' },
+
+  // 12. Text Tools
+  { id: 'word-counter', name: 'Word Counter', icon: 'Type', component: 'TextWrapper', group: 'Text Tools' },
+  { id: 'character-counter', name: 'Character Counter', icon: 'Type', component: 'TextWrapper', group: 'Text Tools' },
+  { id: 'sentence-counter', name: 'Sentence Counter', icon: 'Type', component: 'TextWrapper', group: 'Text Tools' },
+  { id: 'line-counter', name: 'Line Counter', icon: 'Type', component: 'TextWrapper', group: 'Text Tools' },
+  { id: 'case-converter', name: 'Case Converter', icon: 'Type', component: 'TextWrapper', group: 'Text Tools' },
+  { id: 'remove-extra-spaces', name: 'Remove Extra Spaces', icon: 'Type', component: 'TextWrapper', group: 'Text Tools' },
+  { id: 'remove-duplicate-lines', name: 'Remove Duplicate Lines', icon: 'Type', component: 'TextWrapper', group: 'Text Tools' },
+  { id: 'text-sorter', name: 'Text Sorter', icon: 'Type', component: 'TextWrapper', group: 'Text Tools' },
+  { id: 'text-reverser', name: 'Text Reverser', icon: 'Type', component: 'TextWrapper', group: 'Text Tools' },
+  { id: 'text-cleaner', name: 'Text Cleaner', icon: 'Type', component: 'TextWrapper', group: 'Text Tools' },
+  { id: 'find-replace', name: 'Find & Replace', icon: 'Type', component: 'TextWrapper', group: 'Text Tools' },
+  { id: 'text-extractor', name: 'Text Extractor', icon: 'Type', component: 'TextWrapper', group: 'Text Tools' },
+
+  // 13. Health & Fitness
+  { id: 'calorie-calculator', name: 'Calorie Calculator', icon: 'Activity', component: 'HealthWrapper', group: 'Health & Fitness' },
+  { id: 'water-intake', name: 'Water Intake Calculator', icon: 'Droplet', component: 'HealthWrapper', group: 'Health & Fitness' },
+  { id: 'walking-pace', name: 'Walking Pace Calculator', icon: 'Activity', component: 'HealthWrapper', group: 'Health & Fitness' },
+
+  // 14. Date & Time
+  { id: 'age-calculator', name: 'Age Calculator', icon: 'Calendar', component: 'DateWrapper', group: 'Date & Time' },
+  { id: 'working-days', name: 'Working Days Calculator', icon: 'Calendar', component: 'DateWrapper', group: 'Date & Time' },
+  { id: 'countdown-timer', name: 'Countdown Timer', icon: 'Timer', component: 'DateWrapper', group: 'Date & Time' },
+
+
+
 ];

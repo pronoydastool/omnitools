@@ -1,5 +1,6 @@
 {
-  "name": "OmniTools",
+  "name": "Toolixa",
   "description": "A large all-in-one utility toolkit containing unit converters, tools, and finance calculators.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

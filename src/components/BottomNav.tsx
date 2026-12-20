@@ -14,23 +14,34 @@ export default function BottomNav() {
   ];
 
   return (
-    <nav className="fixed bottom-0 w-full bg-white dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-800 pb-safe">
-      <div className="flex justify-around items-center h-16">
+    <nav id="tour-bottom-nav" className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-zinc-900/95 backdrop-blur-lg border-t border-slate-100 dark:border-zinc-800/80 shadow-[0_-4px_20px_rgba(0,0,0,0.03)] pb-safe">
+      <div className="max-w-md mx-auto flex justify-around items-center h-16 px-2">
         {navItems.map(({ to, icon: Icon, label }) => (
           <NavLink
             key={to}
             to={to}
             className={({ isActive }) =>
               clsx(
-                'flex flex-col items-center justify-center w-full h-full space-y-1 transition-colors',
+                'relative flex flex-col items-center justify-center w-14 h-full py-1 transition-all duration-200 active:scale-90',
                 isActive
-                  ? 'text-indigo-600 dark:text-indigo-400'
-                  : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
+                  ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
+                  : 'text-zinc-400 dark:text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300'
               )
             }
           >
-            <Icon size={20} />
-            <span className="text-[10px] font-medium">{label}</span>
+            {({ isActive }) => (
+              <>
+                <div className="relative">
+                  <Icon size={21} strokeWidth={isActive ? 2.4 : 1.8} />
+                </div>
+                <span className="text-[10px] font-medium tracking-tight mt-0.5 truncate max-w-[56px] text-center">
+                  {label}
+                </span>
+                {isActive && (
+                  <div className="w-1.5 h-1.5 bg-emerald-600 dark:bg-emerald-400 rounded-full mt-0.5" />
+                )}
+              </>
+            )}
           </NavLink>
         ))}
       </div>

@@ -19,4 +19,13 @@ export const finance: FinanceCategory[] = [
   { id: 'dividend-calc', name: 'Dividend Calculator', icon: 'PieChart', component: 'DividendCalculator' },
   { id: 'credit-card-payoff', name: 'Credit Card Payoff', icon: 'CreditCard', component: 'CreditCardPayoffCalculator' },
   { id: 'net-worth', name: 'Net Worth', icon: 'Briefcase', component: 'NetWorthCalculator' },
+
+  { id: 'percentage', name: 'Percentage Calculator', icon: 'Percent', component: 'FinanceWrapper', category: 'General' },
+  { id: 'profit-loss', name: 'Profit/Loss Calculator', icon: 'TrendingUp', component: 'FinanceWrapper', category: 'General' },
+  { id: 'average-calc', name: 'Average Calculator', icon: 'BarChart', component: 'FinanceWrapper', category: 'General' },
+  { id: 'percent-increase', name: 'Percentage Increase/Decrease', icon: 'TrendingUp', component: 'FinanceWrapper', category: 'General' },
+  { id: 'gst-vat', name: 'GST/VAT Calculator', icon: 'DollarSign', component: 'FinanceWrapper', category: 'Tax' },
+  { id: 'simple-interest', name: 'Simple Interest Calculator', icon: 'Percent', component: 'FinanceWrapper', category: 'Investment' },
+
+
 ];

@@ -26,4 +26,6 @@ export type ToolCategory = Category & {
 
 export type FinanceCategory = Category & {
   component: string;
+  category?: string;
+  group?: string;
 };

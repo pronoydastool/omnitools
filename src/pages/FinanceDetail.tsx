@@ -1,6 +1,11 @@
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import Header from '../components/Header';
 import { finance } from '../data/finance';
+import SEO from '../components/SEO';
+import FavoriteButton from '../components/FavoriteButton';
+import InfoButton from '../components/InfoButton';
+import ErrorBoundary from '../components/ErrorBoundary';
+import { ArrowLeft, DollarSign } from 'lucide-react';
 import CompoundInterest from '../components/finance/CompoundInterest';
 import LoanCalculator from '../components/finance/LoanCalculator';
 import InterestCalculator from '../components/finance/InterestCalculator';
@@ -20,14 +25,34 @@ import StockProfitCalculator from '../components/finance/StockProfitCalculator';
 import DividendCalculator from '../components/finance/DividendCalculator';
 import CreditCardPayoffCalculator from '../components/finance/CreditCardPayoffCalculator';
 import NetWorthCalculator from '../components/finance/NetWorthCalculator';
-
-import { motion } from 'framer-motion';
+import FinanceWrapper from '../components/finance/FinanceWrapper';
 
 export default function FinanceDetail() {
   const { id } = useParams();
   const category = finance.find(f => f.id === id);
 
-  if (!category) return <div>Not found</div>;
+  if (!category) {
+    return (
+      <div className="min-h-full flex flex-col items-center justify-center p-6 text-center">
+        <div className="w-16 h-16 rounded-3xl bg-slate-100 dark:bg-zinc-800 text-zinc-400 flex items-center justify-center mb-4">
+          <DollarSign size={32} />
+        </div>
+        <h2 className="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-1">
+          Calculator Not Found
+        </h2>
+        <p className="text-xs text-zinc-500 mb-5">
+          The requested financial calculator could not be located.
+        </p>
+        <Link
+          to="/finance"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-all shadow-xs"
+        >
+          <ArrowLeft size={14} />
+          <span>Browse Finance Calculators</span>
+        </Link>
+      </div>
+    );
+  }
 
   const renderCalculator = () => {
     switch (category.component) {
@@ -50,21 +75,40 @@ export default function FinanceDetail() {
       case 'DividendCalculator': return <DividendCalculator />;
       case 'CreditCardPayoffCalculator': return <CreditCardPayoffCalculator />;
       case 'NetWorthCalculator': return <NetWorthCalculator />;
-      default: return <div className="p-8 text-center text-zinc-500">This calculator is under construction.</div>;
+      case 'FinanceWrapper': return <FinanceWrapper toolId={category.id} />;
+      default: return <div className="p-8 text-center text-zinc-500">This calculator is currently being optimized.</div>;
     }
   };
 
   return (
-    <motion.div 
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -20 }}
-      className="min-h-full bg-zinc-50 dark:bg-zinc-950"
-    >
-      <Header title={category.name} showBack />
-      <div className="p-4 max-w-md mx-auto">
-        {renderCalculator()}
+    <div className="min-h-full bg-slate-50/70 dark:bg-[#090D14] pb-24">
+      <SEO 
+        title={`${category.name} Calculator`} 
+        description={`Use the ${category.name} on Toolixa for accurate financial planning and analysis.`}
+        canonical={`/finance/${id}`}
+      />
+      <Header 
+        title={category.name} 
+        showBack 
+        rightElement={
+          <div className="flex items-center gap-1.5">
+            <InfoButton 
+              id={id!} 
+              type="finance" 
+              meta={{ 
+                name: category.name, 
+                category: category.category || 'Financial Calculator' 
+              }} 
+            />
+            <FavoriteButton id={id!} />
+          </div>
+        } 
+      />
+      <div id="tour-finance-body" className="p-4 md:p-8 max-w-md md:max-w-2xl lg:max-w-3xl mx-auto">
+        <ErrorBoundary fallbackTitle={`Error in ${category.name}`}>
+          {renderCalculator()}
+        </ErrorBoundary>
       </div>
-    </motion.div>
+    </div>
   );
 }

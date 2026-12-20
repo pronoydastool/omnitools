@@ -1,6 +1,11 @@
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import Header from '../components/Header';
 import { tools } from '../data/tools';
+import SEO from '../components/SEO';
+import FavoriteButton from '../components/FavoriteButton';
+import InfoButton from '../components/InfoButton';
+import ErrorBoundary from '../components/ErrorBoundary';
+import { ArrowLeft, Wrench } from 'lucide-react';
 import PasswordGenerator from '../components/tools/PasswordGenerator';
 import BMICalculator from '../components/tools/BMICalculator';
 import Stopwatch from '../components/tools/Stopwatch';
@@ -36,13 +41,39 @@ import TimeZone from '../components/tools/TimeZone';
 import EnergyConsumption from '../components/tools/EnergyConsumption';
 import InternetSpeedTest from '../components/tools/InternetSpeedTest';
 
-import { motion } from 'framer-motion';
+import TextWrapper from '../components/tools/TextWrapper';
+import MathWrapper from '../components/tools/MathWrapper';
+import NumberWrapper from '../components/tools/NumberWrapper';
+import QRWrapper from '../components/tools/QRWrapper';
+import HealthWrapper from '../components/tools/HealthWrapper';
+import DateWrapper from '../components/tools/DateWrapper';
 
 export default function ToolDetail() {
   const { id } = useParams();
   const tool = tools.find(t => t.id === id);
 
-  if (!tool) return <div>Not found</div>;
+  if (!tool) {
+    return (
+      <div className="min-h-full flex flex-col items-center justify-center p-6 text-center">
+        <div className="w-16 h-16 rounded-3xl bg-slate-100 dark:bg-zinc-800 text-zinc-400 flex items-center justify-center mb-4">
+          <Wrench size={32} />
+        </div>
+        <h2 className="text-base font-bold text-zinc-900 dark:text-zinc-100 mb-1">
+          Tool Not Found
+        </h2>
+        <p className="text-xs text-zinc-500 mb-5">
+          The requested tool could not be located or may have been renamed.
+        </p>
+        <Link
+          to="/tools"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-all shadow-xs"
+        >
+          <ArrowLeft size={14} />
+          <span>Browse All Tools</span>
+        </Link>
+      </div>
+    );
+  }
 
   const renderTool = () => {
     switch (tool.component) {
@@ -80,21 +111,40 @@ export default function ToolDetail() {
       case 'TimeZone': return <TimeZone />;
       case 'EnergyConsumption': return <EnergyConsumption />;
       case 'InternetSpeedTest': return <InternetSpeedTest />;
-      default: return <div className="p-8 text-center text-zinc-500">This tool is under construction.</div>;
+      
+      case 'TextWrapper': return <TextWrapper toolId={tool.id} />;
+      case 'MathWrapper': return <MathWrapper toolId={tool.id} />;
+      case 'NumberWrapper': return <NumberWrapper toolId={tool.id} />;
+      case 'QRWrapper': return <QRWrapper toolId={tool.id} />;
+      case 'HealthWrapper': return <HealthWrapper toolId={tool.id} />;
+      case 'DateWrapper': return <DateWrapper toolId={tool.id} />;
+      
+      default: return <div className="p-8 text-center text-zinc-500">This tool is currently being optimized.</div>;
     }
   };
 
   return (
-    <motion.div 
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -20 }}
-      className="min-h-full bg-zinc-50 dark:bg-zinc-950"
-    >
-      <Header title={tool.name} showBack />
-      <div className="p-4 max-w-md mx-auto">
-        {renderTool()}
+    <div className="min-h-full bg-slate-50/70 dark:bg-[#090D14] pb-24">
+      <SEO 
+        title={tool.name} 
+        description={`Use the free online ${tool.name} tool on Toolixa for fast and accurate results.`}
+        canonical={`/tools/${id}`}
+      />
+      <Header 
+        title={tool.name} 
+        showBack 
+        rightElement={
+          <div className="flex items-center gap-1.5">
+            <InfoButton id={id!} type="tool" meta={{ name: tool.name, category: tool.group }} />
+            <FavoriteButton id={id!} />
+          </div>
+        } 
+      />
+      <div id="tour-tool-body" className="p-4 md:p-8 max-w-md md:max-w-2xl lg:max-w-3xl mx-auto">
+        <ErrorBoundary fallbackTitle={`Error in ${tool.name}`}>
+          {renderTool()}
+        </ErrorBoundary>
       </div>
-    </motion.div>
+    </div>
   );
 }
